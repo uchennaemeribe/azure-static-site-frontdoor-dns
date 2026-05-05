@@ -1,0 +1,25 @@
+digraph AzureStaticSite {
+    rankdir=LR;
+    node [shape=rectangle, style=filled, color=lightblue, fontname="Arial"];
+
+    user [label="🌍 User (Browser)", shape=oval, color=lightgreen];
+
+    dns [label="Azure DNS\n(auemeribetech.com.ng)"];
+    afd [label="Azure Front Door\n(Global CDN + HTTPS)"];
+    storage [label="Azure Storage\nStatic Website ($web)"];
+
+    user -> dns [label="DNS Query"];
+    dns -> afd [label="Resolve to Front Door"];
+    user -> afd [label="HTTPS Request"];
+    afd -> storage [label="Fetch Content"];
+    storage -> afd [label="Static Files (HTML/CSS/JS)"];
+    afd -> user [label="Fast Global Response"];
+
+    subgraph cluster_azure {
+        label="Microsoft Azure";
+        style=dashed;
+        dns;
+        afd;
+        storage;
+    }
+}
