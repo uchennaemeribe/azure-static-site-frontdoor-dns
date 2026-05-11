@@ -661,6 +661,17 @@ az group show --name techiehub-rg
 
 ---
 
+# GitHub Repo Update
+
+1. Run the following to Update your github repo within the project direction
+```bash
+git init
+git add .
+git commit -m "Azure Static Site Frontdoor DNS Project Completion"
+git branch -M main
+gh repo create azure-static-site-frontdoor-dns --public --source=. --remote=origin --push
+```
+
 # Key DevOps Lessons
 
 - Serverless reduces operational costs
