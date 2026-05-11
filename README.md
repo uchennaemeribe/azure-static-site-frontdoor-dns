@@ -671,6 +671,7 @@ git commit -m "Azure Static Site Frontdoor DNS Project Completion"
 git branch -M main
 gh repo create azure-static-site-frontdoor-dns --public --source=. --remote=origin --push
 ```
+![Updating Project to GitHub Repository](screenshots/github-repo-update.png)
 
 # Key DevOps Lessons
 
